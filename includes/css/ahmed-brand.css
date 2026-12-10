@@ -1,0 +1,107 @@
+/*
+ * AHMED custom branding layer
+ * Loaded after the selected layout and color theme so the background is
+ * consistent across Default/Compact layouts and all three color themes.
+ */
+html, body {
+    min-height: 100%;
+    background: transparent !important;
+}
+body {
+    position: relative;
+    background-color: #100b08 !important;
+    color: #fff;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(10, 6, 2, 0.28), rgba(10, 6, 2, 0.48)),
+        url("../assets/custom/ahmed-background.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Both main screens and the service views share the same background. */
+#initial-screen,
+#initial-screen.compact,
+#exploit-main-screen,
+#default-tab-content,
+#payloadsSection {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Keep controls and content legible without hiding the background. */
+.bg-gray-800,
+#choosejb-initial,
+#exploit-status-panel,
+#default-tab-content,
+#payloadsSection,
+#about-popup,
+#settings-popup,
+#theme-popup,
+#choose-fanThreshold,
+#chooseExploitChain,
+#chooseGoldHEN {
+    background-color: rgba(18, 13, 10, 0.82) !important;
+}
+
+/* Replace the old PlayStation SVG artwork while preserving the clickable
+   #pslogo button used by the original jailbreak start logic. */
+#pslogo {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+#ps-logo-container {
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0.75rem !important;
+}
+#ahmed-brand-logo {
+    display: block;
+    width: 190px;
+    height: 190px;
+    max-width: 56vw;
+    max-height: 56vw;
+    object-fit: contain;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 28px rgba(255, 153, 35, 0.28);
+}
+#ahmed-contact-number {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 15px;
+    color: #ffe0a1;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    background: rgba(20, 10, 3, 0.72);
+    border: 1px solid rgba(255, 183, 72, 0.75);
+    border-radius: 999px;
+    direction: ltr;
+}
+
+/* The theme's decorative cat background must not cover the custom artwork. */
+body, body.bg-gray-900, .bg-gray-900 {
+    background-image: none !important;
+}
+@media (max-width: 520px) {
+    #ahmed-brand-logo {
+        width: 150px;
+        height: 150px;
+    }
+    #ahmed-contact-number {
+        font-size: 16px;
+    }
+}
